@@ -1,16 +1,18 @@
 import express from "express";
 import usersRouter from "./routers/users"
+import config from "./config/config";
 
 
-const app =  express();
-app.use(express.json());
+
+const router =  express();
+router.use(express.json());
 
 
-app.use("/register",usersRouter);
+router.use("/user",usersRouter);
 
-const PORT = 3000;
 
-app.listen(PORT,()=>{
-    console.log(`Running in port ${PORT}`);
+
+router.listen(config.server.port,()=>{
+    console.log(`Running in port ${config.server.port}`);
 });
 
