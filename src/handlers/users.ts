@@ -28,7 +28,7 @@ const fetchUser = async (req: Request, res: Response, next: NextFunction) => {
         const connection = await Connect();
         const result = await Query(connection, query);
     connection.end();
-    console.log(result);
+    
 
     return res.status(200).json({ result });
   } catch (error) {
