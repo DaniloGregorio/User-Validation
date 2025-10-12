@@ -35,6 +35,7 @@ try{
     lastNameValidator(data);
     emailValidator(data);
     passwordValidator(data);
+    
 
     next();
 }catch(error : any){

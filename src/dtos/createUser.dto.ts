@@ -4,4 +4,5 @@ export default interface UserData{
     lastName : string,
     email: string,
     password:string,
+    adminCode? : number
 }
