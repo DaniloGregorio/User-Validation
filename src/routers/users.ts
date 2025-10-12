@@ -1,14 +1,10 @@
 import { Request, request, Response, Router } from "express";
-import createUser from "../handlers/users";
+import handlers from "../handlers/users"
 import userValidator from "../middlewares/userMiddleware"
 
 const router = Router();
 
-router.post("/register",userValidator,createUser)
-router.get("/login",(req:Request,res:Response)=>{
-    res.send("hello world")
-
-});
-
+router.post("/register",userValidator,handlers.createUser);
+router.get("/login",handlers.fetchUser);
 
 export default router;

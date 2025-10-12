@@ -18,7 +18,6 @@ const MYSQL = {
 }
 
 
-
 const SERVER = {
     hostname : SERVER_HOSTNAME,
     port:SERVER_PORT
