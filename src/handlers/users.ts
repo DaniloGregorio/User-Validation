@@ -5,16 +5,23 @@ import { Query,Connect } from "../config/mysql";
 
 const createUser = async (req : Request,res : Response,next : NextFunction)=>{
     
-    let user: UserData = req.body;
+    const user: UserData = req.body;
 
-    let query = `INSERT INTO USERDATA(FIRSTNAME,LASTNAME,EMAIL,USER_PASSWORD,ADMIN_ID)VALUES("${user.firstName}","${user.lastName}","${user.email}","${user.password}",${user.adminCode});`;
+    const query = `INSERT INTO USERDATA(FIRSTNAME,LASTNAME,EMAIL,USER_PASSWORD,ADMIN_ID)VALUES( ? , ? , ? , ? , ? );`;
+    const checkQuery = `SELECT * FROM USERDATA WHERE EMAIL = ?;`;
 
-      try {
-        const connection = await Connect();
-        const result = await Query(connection, query);
-    connection.end();
+    try {
+      const connection = await Connect();
+      const checkQueryResult = await Query(connection, checkQuery,[user.email]);
 
-    return res.status(200).json({ result });
+      if(Array.isArray(checkQueryResult) && checkQueryResult.length > 0){
+        connection.end();
+        return res.status(400).json({message : "user already registered"});
+       }
+  const result = await Query(connection,query,[user.firstName, user.lastName, user.email,user.password,user.adminCode]);
+  connection.end();
+  return res.status(200).json({message : "user registered"});
+        
   } catch (error) {
     console.error("Error:", error);
     return res.status(500).json({ error: "Failed to register user" });
@@ -36,23 +43,5 @@ const fetchUser = async (req: Request, res: Response, next: NextFunction) => {
     return res.status(500).json({ error: "Failed to fetch user" });
   }
 };
-
-
-const comparativeFetch = async (res: Response, next:NextFunction)=>{
-
-    let query ="SELECT EMAIL FROM USERDATA";
-
-    try {
-        const connection = await Connect();
-        const result = await Query(connection, query);
-    connection.end();
-
-    return res.status(200).json({ result });
-  } catch (error) {
-    console.error("Error:", error);
-    return res.status(500).json({ error: "Failed to fetch user" });
-  }
-        
-}
 
 export default {createUser,fetchUser}

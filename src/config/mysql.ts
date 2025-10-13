@@ -20,9 +20,9 @@ const Connect = async()=>
             resolve(connection);
         });
     });
-    const Query = async (connection: mysql.Connection, query: string) =>
+    const Query = async (connection: mysql.Connection, query: string,params?: any[]) =>
     new Promise((resolve, reject) => {
-        connection.query(query,(error, result) => {
+        connection.query(query,params,(error, result) => {
             if (error) {
                 console.log(error);
                 return;
