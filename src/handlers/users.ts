@@ -28,20 +28,24 @@ const createUser = async (req : Request,res : Response,next : NextFunction)=>{
   }
 }
 
-const fetchUser = async (req: Request, res: Response, next: NextFunction) => {
-  const query = "SELECT * FROM USERDATA";
+const FetchDataUser = async (req: Request, res: Response, next: NextFunction) => {
+  
+   
 
-  try {
-        const connection = await Connect();
-        const result = await Query(connection, query);
-    connection.end();
-    
+    const checkQuery = `SELECT * FROM USERDATA WHERE EMAIL = ?;`;
 
-    return res.status(200).json({ result });
-  } catch (error) {
+    try {
+      const connection = await Connect();
+      const checkQueryResult = await Query(connection, checkQuery,[req.user?.email]);
+
+      if(Array.isArray(checkQueryResult) && checkQueryResult.length > 0){
+        connection.end();
+        return res.status(400).json({message : "proceed to login"});
+       }
+      }catch (error) {
     console.error("Error:", error);
-    return res.status(500).json({ error: "Failed to fetch user" });
+    return res.status(500).json({ error: "user not registered" });
   }
 };
 
-export default {createUser,fetchUser}
+export default {createUser,FetchDataUser}

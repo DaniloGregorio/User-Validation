@@ -6,3 +6,6 @@ export default interface UserData{
     password:string,
     adminCode? : number
 }
+
+
+
